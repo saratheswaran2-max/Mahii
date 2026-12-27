@@ -24,6 +24,12 @@ button:disabled{opacity:.3}
 @keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(25deg)}}
 @media(prefers-reduced-motion:reduce){.turn{animation:none}}
 .hide{display:none}
+.fly{position:fixed;pointer-events:none;z-index:5;bottom:-40px;animation:up linear forwards}
+.bit{position:fixed;pointer-events:none;z-index:5;top:-20px;width:9px;height:15px;animation:fall linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#text{text-align:left}
+#text h3{font-family:'Playfair Display',serif;margin:1em 0 0}
 </style>
 </head>
 <body>
@@ -41,31 +47,33 @@ button:disabled{opacity:.3}
     <p>Born on January 8</p>
     <button id="about">About You</button>
   </section>
+  <section id="wish" class="hide">
+    <div class="eye">🎂💙</div>
+    <h2>Happy Birthday Mahi!</h2>
+    <p>Stay loud, stay happy, stay you. 🧿</p>
+    <button id="sarath" style="display:block;width:100%;margin:16px 0;padding:24px;background:#fff;color:#1246a8;border-radius:22px">💐<br>BIRTHDAY WISH<br>FROM SARATH</button>
+    <button id="again">Read again</button>
+  </section>
   <section id="mag" class="hide">
     <img class="photo" id="img" alt="Mahi">
-    <h2 id="head"></h2>
-    <p id="text"></p>
+    <div id="text" style="text-align:left"></div>
     <button id="prev">Back</button> <span id="num"></span> <button id="next">Next</button>
+    <button id="surprise" class="hide">Surprise 🎁</button>
   </section>
 </main>
 <script>
 const PASSKEY = "Yemmathukari mahi💙🧿";
 const clean = s => s.replace(/\uFE0F/g, "").replace(/\s+/g, "").toLowerCase();
-const pages = [
- ["Meet my akka","Mahi is very beautiful and very short. You may not spot her first in a crowd, but you will surely hear her."],
- ["Loud and jolly","She makes plenty of noise and talks with so much fun that a quiet moment never stays quiet for long. And her smile is lovely."],
- ["Outings and dresses","She always wants to go out, and she dreams of buying lots and lots of dresses. A new outing needs a new dress!"],
- ["A little mischief","College sees her about half the time. Home hears quite a few of her little stories. That is our Mahi."],
- ["From akka to adi","I have known her only about two months. I began with “akka, akka”, and soon it became “adi, odi”. Happy birthday, Mahi! Stay loud, stay happy."]
-];
+const pages = [["Meet Mahi", "<p>My akka’s name is Mahi. Her birthday is on January 8. If someone asked me to describe her, the first thing I would say is that she is very beautiful. The second thing I would say is that she is very short. Both are true, and both are part of what makes her who she is. But her looks are only the beginning. Mahi is not a person you can describe in one line. She is loud, cheerful and full of talk. She has wishes, habits and a little bit of mischief. She loves going out, she dreams of buying lots of clothes, and she does not always stay in college for the whole day. At home, she tells quite a few fibs.</p><p>Some people are easy to overlook. Mahi is not one of them. You may not see her first, because she is short, but you will certainly hear her.</p><h3>Beautiful and Short</h3><p>Mahi is really beautiful. It is one of the plainest facts about her, and I do not need big words to say it.</p><p>She is also very short. In a group, she may be the smallest one standing there. Yet her size tells you nothing about her personality. Her voice, her energy and her wishes are all much bigger than she is.</p><p>That contrast is one of the fun things about her. You might expect a small person to be quiet and gentle, sitting in a corner and waiting for someone to speak to her. Mahi does the opposite. She takes up space with her voice and her cheerfulness. A short height and a tall personality can live very happily in the same person.</p>"], ["The Sound of Mahi", "<p>Mahi makes a lot of noise. There is no polite way to hide it, and there is no need to. Noise is part of her character.</p><p>She also talks in a jolly, lively way. When she speaks, it is not dull. She brings a sense of fun into the conversation. A quiet moment does not have to stay quiet for long when someone like her is around.</p><p>1/5 Loudness can mean many things. In Mahi’s case, when I think of it, I think of liveliness. It is the sound of someone who is not shy about being present. Some people enter a room softly. Others arrive with their words, their energy and their noise all together. Mahi belongs to the second kind.</p><h3>That Smile</h3><p>Her smile is lovely.</p><p>Among all the things I can say about her, this is one of the simplest and warmest. She can be noisy, she can be mischievous, and she can have a long list of things she wants. Then there is her smile, which is nice to see.</p><p>A person’s smile is often what stays in the mind. We may forget the exact words of a conversation, but we remember how someone looked when they were happy. For Mahi, a good smile goes naturally with her jolly way of talking. Together they make her cheerful side easy to picture.</p>"], ["Always Wanting to Go Out", "<p>Mahi loves the idea of going out. She very much wishes to be out and about. Staying at home all the time does not seem to match a personality like hers. Someone who talks with so much life and has so many wishes is naturally drawn to the world outside the door. There are places to go, things to see and fun to be had.</p><p>For her, going out is not a small passing thought. It is one of the things she longs for often. It fits neatly with the rest of her: active, cheerful and never very interested in being silent and still.</p><h3>Dresses, and More Dresses</h3><p>Another of Mahi’s great wishes is to buy lots of dresses.</p><p>Not just one dress. Not only something for a special day. Lots of them. New clothes are clearly something that catches her heart.</p><p>There is something very relatable about this. A new dress is more than a piece of cloth. It can bring excitement, a fresh look and a reason to feel happy. For a beautiful girl who loves going out, wanting many dresses makes perfect sense. After all, if there are outings to dream about, there must also be something to wear.</p><p>2/5 With her birthday on January 8, anyone thinking about a present already has a very useful clue.</p>"], ["College, Half the Time", "<p>Now we come to the mischievous part of the story.</p><p>Mahi cuts college about half the time. Attendance, it seems, is not her strongest subject. While the timetable expects her to stay for the full day, Mahi may have other ideas. This is not something to put on a certificate of achievement. Still, it is part of the honest picture of who she is right now. A portrait that included only her beauty and her smile would be pretty, but it would not be complete. Real people have habits that others shake their heads at, sometimes while trying not to laugh.</p><h3>Her Little Stories at Home</h3><p>Mahi also tells many lies at home.</p><p>I say this as part of describing her character, not to turn her into a villain. She has her excuses and her little stories. A girl who wants to go out often and who does not always sit through college may sometimes find herself with some explaining to do.</p><p>The funny thing about knowing someone’s habits is that they become part of the way we recognise them. We can see the flaws and still speak about the person with affection. Mahi does not need to be perfect to be someone worth writing several pages about.</p><h3>How I Came to Know Her</h3><p>I have not known Mahi for years. I have known her for only about two months. We are still fairly new to each other.</p><p>When I first got to know her, I called her “akka”, the Tamil word for an elder sister. It is a word that carries respect. It also carries closeness, because it places a person within the circle of family, even when we have only just met.</p><p>At the beginning, “akka, akka” was how I addressed her. It was the natural, polite way to speak to someone older whom I was just getting to know.</p><p>3/5</p>"], ["From “Akka” to “Adi”", "<p>Then some days passed.</p><p>Little by little, things changed, and I began calling her “adi” and “odi”. These are very informal Tamil ways of addressing a girl or woman. English has no exact match for them. The nearest feeling might be a familiar “hey, you!” said to someone you are completely comfortable with.</p><p>That change in words says a great deal. We do not usually speak this freely to a stranger. The respectful distance of the first days had given way to something more relaxed and playful. It did not take years. Within about two months, the person I carefully called “akka” had become someone I could tease and call out to casually.</p><p>Perhaps her nature helped. It is hard to stay very formal with someone who is so jolly and talkative.</p><h3>The Whole Picture</h3><p>So this is Mahi.</p><p>She is beautiful and short. She is noisy and full of cheerful talk. Her smile is lovely. She longs to go out and to buy plenty of dresses. She skips college about half the time, and she tells more than a few fibs at home.</p><p>She is not a perfect character from a storybook. She is a real person, with charm and mischief mixed together. That mixture is what makes her interesting. If we removed the noise, the wishes and the naughty habits, the description would be neater, but it would sound less like her.</p><p>Two months is a short time, and there must be much about her that I have yet to learn. Even so, she has already gone from being a new person in my life to being my akka, and also my “adi”.</p><h3>For January 8</h3><p>Dear Mahi akka,</p><p>Happy birthday! May your new year be as lively as you are. May you have many happy outings and many beautiful new dresses. May your lovely smile stay with you, and may you have so many good things to talk about that your jolly voice never runs out of stories. 4/5 And if I may add one small wish, let a few more of those stories be true, and let college see a little more of you.</p><p>Stay loud, stay cheerful and stay yourself.</p><p>Happy birthday, akka. Or should I say, happy birthday, adi!</p><p>5/5</p>"]];
 const $ = id => document.getElementById(id);
-const show = id => ["lock","home","mag"].forEach(s => $(s).classList.toggle("hide", s !== id));
+const show = id => ["lock","home","mag","wish"].forEach(s => $(s).classList.toggle("hide", s !== id));
 let n = 0;
 function draw(){
+  $("surprise").classList.toggle("hide", n !== 4);
   $("mag").classList.remove("turn"); void $("mag").offsetWidth; $("mag").classList.add("turn");
   $("img").src = "photo" + (n+1) + ".jpg";
-  $("head").textContent = pages[n][0];
-  $("text").textContent = pages[n][1];
+  $("text").innerHTML = pages[n];
+  window.scrollTo(0, 0);
   $("num").textContent = (n+1) + " / 5";
   $("prev").disabled = n === 0;
   $("next").disabled = n === 4;
@@ -79,6 +87,26 @@ $("key").onkeydown = e => { if (e.key === "Enter") unlock(); };
 $("about").onclick = () => { show("mag"); draw(); };
 $("prev").onclick = () => { n--; draw(); };
 $("next").onclick = () => { n++; draw(); };
+function add(cls, text, secs, color){
+  const e = document.createElement("span");
+  e.className = cls; e.textContent = text;
+  e.style.left = Math.random()*95 + "vw";
+  e.style.background = color || "";
+  e.style.animationDuration = secs + Math.random()*3 + "s";
+  e.onanimationend = () => e.remove();
+  document.body.appendChild(e);
+}
+setInterval(() => add("fly", ["💙","🤍","🩵","🧿"][Math.random()*4|0], 5), 450);
+function party(){
+  const c = ["#ffd23f","#ff5c8a","#3ee6a8","#4dc3ff","#fff","#b388ff"];
+  for (let i = 0; i < 140; i++) setTimeout(() => add("bit", "", 2.5, c[i%6]), i*25);
+}
+$("surprise").onclick = () => { show("wish"); party(); };
+$("again").onclick = () => { n = 0; show("mag"); draw(); };
+$("sarath").onclick = () => {
+  for (let i = 0; i < 70; i++) setTimeout(() => add("fly", ["🌸","🌺","🌷","🌼","💐"][i%5], 3), i*35);
+};
+["next","prev"].forEach(id => $(id).addEventListener("click", () => scrollTo(0, 0)));
 </script>
 </body>
 </html>
