@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;color:#fff;font:17px/1.7 Nunito,sans-serif;background:radial-gradient(circle at 15% 10%,#2f8bff 0,transparent 45%),radial-gradient(circle at 90% 90%,#00c6e0 0,transparent 40%),#061a4a;background-attachment:fixed}
+.card{width:100%;max-width:440px;padding:24px;text-align:center;border-radius:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(0,8,40,.5)}
+h1,h2{font-family:'Playfair Display',serif;margin:.3em 0;line-height:1.2}
+h1{font-size:5rem;text-shadow:0 0 30px #6fc3ff}
+h2{font-size:1.7rem}
+.eye{font-size:3.5rem}
+input,button{font:700 1rem Nunito,sans-serif;padding:13px 24px;border-radius:40px;border:0;margin:6px}
+input{width:100%;margin:12px 0;text-align:center;background:#fff;color:#0b2a6b}
+button{color:#fff;cursor:pointer;background:linear-gradient(120deg,#1e63ff,#00b7e8);box-shadow:0 8px 20px rgba(0,110,255,.45);transition:transform .15s}
+button:active{transform:scale(.94)}
+button:disabled{opacity:.3}
+:focus-visible{outline:3px solid #9fe3ff}
+.photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:linear-gradient(160deg,#7db8ff,#1246a8)}
+.turn{animation:turn .45s ease}
+@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(25deg)}}
+@media(prefers-reduced-motion:reduce){.turn{animation:none}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="lock">
+    <div class="eye">🧿</div>
+    <h2>Enter the passkey</h2>
+    <input id="key" type="text" autocomplete="off" aria-label="Passkey">
+    <button id="open">Unlock</button>
+    <p id="msg" role="status"></p>
+  </section>
+  <section id="home" class="hide">
+    <div class="eye">💙🧿</div>
+    <h1>Mahi</h1>
+    <p>Born on January 8</p>
+    <button id="about">About You</button>
+  </section>
+  <section id="mag" class="hide">
+    <img class="photo" id="img" alt="Mahi">
+    <h2 id="head"></h2>
+    <p id="text"></p>
+    <button id="prev">Back</button> <span id="num"></span> <button id="next">Next</button>
+  </section>
+</main>
+<script>
+const PASSKEY = "Yemmathukari mahi💙🧿";
+const clean = s => s.replace(/\uFE0F/g, "").replace(/\s+/g, "").toLowerCase();
+const pages = [
+ ["Meet my akka","Mahi is very beautiful and very short. You may not spot her first in a crowd, but you will surely hear her."],
+ ["Loud and jolly","She makes plenty of noise and talks with so much fun that a quiet moment never stays quiet for long. And her smile is lovely."],
+ ["Outings and dresses","She always wants to go out, and she dreams of buying lots and lots of dresses. A new outing needs a new dress!"],
+ ["A little mischief","College sees her about half the time. Home hears quite a few of her little stories. That is our Mahi."],
+ ["From akka to adi","I have known her only about two months. I began with “akka, akka”, and soon it became “adi, odi”. Happy birthday, Mahi! Stay loud, stay happy."]
+];
+const $ = id => document.getElementById(id);
+const show = id => ["lock","home","mag"].forEach(s => $(s).classList.toggle("hide", s !== id));
+let n = 0;
+function draw(){
+  $("mag").classList.remove("turn"); void $("mag").offsetWidth; $("mag").classList.add("turn");
+  $("img").src = "photo" + (n+1) + ".jpg";
+  $("head").textContent = pages[n][0];
+  $("text").textContent = pages[n][1];
+  $("num").textContent = (n+1) + " / 5";
+  $("prev").disabled = n === 0;
+  $("next").disabled = n === 4;
+}
+function unlock(){
+  if (clean($("key").value) === clean(PASSKEY)) show("home");
+  else $("msg").textContent = "Wrong passkey. Try again.";
+}
+$("open").onclick = unlock;
+$("key").onkeydown = e => { if (e.key === "Enter") unlock(); };
+$("about").onclick = () => { show("mag"); draw(); };
+$("prev").onclick = () => { n--; draw(); };
+$("next").onclick = () => { n++; draw(); };
+</script>
+</body>
+</html>
